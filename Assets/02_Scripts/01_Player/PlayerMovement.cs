@@ -5,25 +5,15 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private Rigidbody2D rigid;
-    [SerializeField] private LayerMask ground;
     [SerializeField] private float moveSpeed;
     [SerializeField] private float jumpPower;
-    [SerializeField] private float minAngle = 45f;
-    [SerializeField] private float maxAngle = 135f;
     [SerializeField] private float coyote = 0.1f;
-    private ContactFilter2D filter;
+    [SerializeField] private ContactFilter2D filter;
     private Vector2 moveInput;
     private float lastGroundTime = float.NegativeInfinity;
     private bool isGround;
     public event Action<bool> Grounded;
-
-    private void Awake()
-    {
-        filter = default;
-        filter.useTriggers = false;
-        filter.SetLayerMask(ground);
-        filter.SetNormalAngle(minAngle, maxAngle);
-    }
+    
     public void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();

@@ -1,0 +1,17 @@
+{
+    "name": "01_PlayerAsmdef",
+    "rootNamespace": "",
+    "references": [
+        "GUID:d5492ab315ab74a04b03ba7cb01e34fb",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
