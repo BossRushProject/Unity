@@ -14,7 +14,7 @@ public class MatRow : MonoBehaviour
         matImg.sprite = null;
     }
 
-    public void Set(MaterialSo matData, int count)
+    public void Set(MaterialSO matData, int count)
     {
         matText.text = matData.matName;
         matImg.sprite = matData.matImg;

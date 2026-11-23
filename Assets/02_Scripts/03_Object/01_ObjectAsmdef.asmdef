@@ -1,3 +1,18 @@
 {
-	"name": "01_ObjectAsmdef"
+    "name": "01_ObjectAsmdef",
+    "rootNamespace": "",
+    "references": [
+        "GUID:50c4333a7f4f340a3a130a418f859eb9",
+        "GUID:a8890a23493ba4637bde83a9d6ecf871",
+        "GUID:c0939193ebe724adeab055bcc7fd6fc8"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

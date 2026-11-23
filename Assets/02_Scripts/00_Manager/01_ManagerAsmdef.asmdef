@@ -1,0 +1,16 @@
+{
+    "name": "01_ManagerAsmdef",
+    "rootNamespace": "",
+    "references": [
+        "GUID:c0939193ebe724adeab055bcc7fd6fc8"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
