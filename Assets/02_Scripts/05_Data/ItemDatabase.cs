@@ -5,7 +5,7 @@ using UnityEngine;
 public class ItemDatabase : ScriptableObject
 {
     [SerializeField] private ItemSO[] allItem;
-    private Dictionary<int, ItemSO>[] maps;
+    private Dictionary<int, ItemSO>[] maps = null;
 
     private void OnEnable() => maps = null;
 

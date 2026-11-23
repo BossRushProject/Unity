@@ -102,14 +102,4 @@ public class InventoryUI : MonoBehaviour
         descBoard.gameObject.SetActive(true);
         descBoard.SetAll(so.matImg, so.matName, so.matDesc);
     }
-
-    private void Build(int index)
-    {
-        Tab tab = tabs[index];
-        InventoryItem item = Instantiate(itemPrefab, tab.content);
-        if(index != 3)
-        {
-            
-        }
-    }
 }

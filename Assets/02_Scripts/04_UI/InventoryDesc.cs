@@ -10,6 +10,7 @@ public class InventoryDesc : MonoBehaviour
 
     public void SetAll(Sprite newImg, string name, string desc)
     {
+        img.gameObject.SetActive(true);
         img.sprite = newImg;
         nameText.text = name;
         descText.text = desc;

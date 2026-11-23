@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0230ed305eb6c4debb2a377ed5cb8369, type: 3}
   m_Name: Weapon1
   m_EditorClassIdentifier: 01_DataAsmdef::ItemSO
+  id: 0
+  img: {fileID: -1980404793142365713, guid: 4bd8721a182c74a139a48e9d6f8e05fd, type: 3}
   materials:
   - {fileID: 11400000, guid: 80c818d55bed042d3ad7875130b52b13, type: 2}
   materialNeed: 02000000i
   itemName: tempWeapon
+  itemDesc: "\uBD88\uC2A4\uC544\uC774\uAD70!"
   type: 0

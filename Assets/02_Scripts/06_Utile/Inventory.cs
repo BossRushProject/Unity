@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 
 public struct ItemSave
 {
@@ -26,7 +27,7 @@ public class Inventory
 
     public Dictionary<int, int> GetbyType(ItemType type) => counts[(int)type];
 
-    public int GetCountbyId(ItemType type, int id) => counts[(int)type][id];
+    public bool TryGetCountbyId(ItemType type, int id, out int count) => counts[(int)type].TryGetValue(id, out count);
 
     public void AddItem(ItemType type, int id, int amount)
     {

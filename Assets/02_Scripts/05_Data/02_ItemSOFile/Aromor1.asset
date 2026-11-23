@@ -12,8 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0230ed305eb6c4debb2a377ed5cb8369, type: 3}
   m_Name: Aromor1
   m_EditorClassIdentifier: 01_DataAsmdef::ItemSO
+  id: 0
+  img: {fileID: 0}
   materials:
   - {fileID: 11400000, guid: 80c818d55bed042d3ad7875130b52b13, type: 2}
   materialNeed: 01000000i
   itemName: tempAromor
+  itemDesc: 
   type: 1

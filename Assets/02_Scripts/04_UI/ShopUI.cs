@@ -18,6 +18,7 @@ public class ShopUI : MonoBehaviour
     [SerializeField] private RectTransform matContent;
     [SerializeField] private MatRow matPrefab;
     [SerializeField] private ItemRow itemButtonPrefab;
+    [SerializeField] private ShopDesc preDesc;
     private List<MatRow> materials = new List<MatRow>();
     private event Action<ItemSO> clickSlot;
 
@@ -83,7 +84,10 @@ public class ShopUI : MonoBehaviour
                 materials[i].gameObject.SetActive(true);
             }
 
-            material.Set(item.materials[i], item.materialNeed[i]);
+            if(!InventoryManager.inventory.TryGetCountbyId(ItemType.MATERIAL, item.materials[i].id, out int ownedMat))
+                ownedMat = 0;
+            material.Set(item.materials[i], ownedMat, item.materialNeed[i]);
+            preDesc.SetAll(item.img, item.itemName, item.itemDesc);
         }
     }
 }
