@@ -16,6 +16,7 @@ public class InventoryUI : MonoBehaviour
     [SerializeField] private ItemDatabase itemDatabase;
     [SerializeField] private MaterialDatabase matDatabase;
     [SerializeField] private InventoryDesc descBoard;
+    [SerializeField] private GameObject board;
 
     private readonly List<ItemSave> owned = new List<ItemSave>();   // 재사용 버퍼
     private List<InventoryItem>[] pools;                              // 탭별 슬롯 풀
@@ -74,11 +75,15 @@ public class InventoryUI : MonoBehaviour
                 pool.Add(Instantiate(itemPrefab, tabs[index].content));
 
             if(index == 3)
-                if(matDatabase.TryGetValue(owned[i].id, out MaterialSO mat))
+                if(matDatabase.TryGetValue(owned[i].id, out MaterialSO mat) && owned[i].count > 0)
                     pool[shown].BindMaterial(mat, owned[i].count, matClicked);
+                else
+                {
+                    return;
+                }
 
             else
-                if (itemDatabase.TryGetValue(type, owned[i].id, out ItemSO item))
+                if (itemDatabase.TryGetValue(type, owned[i].id, out ItemSO item) && owned[i].count > 0)
                     pool[shown].BindItem(item, owned[i].count, itemClicked);
 
             pool[shown].gameObject.SetActive(true);
@@ -101,5 +106,10 @@ public class InventoryUI : MonoBehaviour
     {
         descBoard.gameObject.SetActive(true);
         descBoard.SetAll(so.matImg, so.matName, so.matDesc);
+    }
+
+    public void OnClose()
+    {
+        board.SetActive(false);
     }
 }

@@ -15,4 +15,16 @@ public class ShopDesc : MonoBehaviour
         nameText.text = name;
         descText.text = desc;
     }
+
+    public void Reset()
+    {
+        preImg.sprite = null;
+        preImg.gameObject.SetActive(false);
+
+        nameText.text = "아이템의 이름";
+        nameText.gameObject.SetActive(false);
+        
+        descText.text = "아이템의 설명";
+        descText.gameObject.SetActive(false);
+    }
 }

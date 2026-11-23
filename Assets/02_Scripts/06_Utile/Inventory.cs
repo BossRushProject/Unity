@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 public struct ItemSave
 {
@@ -60,7 +59,8 @@ public class Inventory
     {
         result.Clear();
         foreach(KeyValuePair<int, int> pair in counts[(int)type])
-            result.Add(new ItemSave((int)type, pair.Key, pair.Value));
+            if(pair.Value > 0)
+                result.Add(new ItemSave((int)type, pair.Key, pair.Value));
     }
 
     public void LoadInventory(List<ItemSave> input)
@@ -74,5 +74,5 @@ public class Inventory
         }
     }
 
-    private int GetCount(ItemType type, int id) => counts[(int)type].TryGetValue(id, out int value) ? value : 0;
+    public int GetCount(ItemType type, int id) => counts[(int)type].TryGetValue(id, out int value) ? value : 0;
 }

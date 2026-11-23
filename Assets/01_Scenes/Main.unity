@@ -154,7 +154,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -0.00079345703, y: -0.00030517578}
-  m_SizeDelta: {x: 530.56, y: 455.24}
+  m_SizeDelta: {x: 500, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &23390167
 MonoBehaviour:
@@ -207,6 +207,7 @@ GameObject:
   - component: {fileID: 28112878}
   - component: {fileID: 28112877}
   - component: {fileID: 28112881}
+  - component: {fileID: 28112882}
   m_Layer: 5
   m_Name: Shop
   m_TagString: Untagged
@@ -332,7 +333,21 @@ MonoBehaviour:
   matContent: {fileID: 1143395708}
   matPrefab: {fileID: 7950343405281796824, guid: 6558bb2f66d6d4a60b1644fb6c0daa43, type: 3}
   itemButtonPrefab: {fileID: 9511652840600945, guid: 2d7e8c5218fc848e4abbf06e6691b259, type: 3}
-  preDesc: {fileID: 0}
+  preDesc: {fileID: 853913062}
+  itemDatabase: {fileID: 11400000, guid: bd300db39687b4ae6be750fed0332f7c, type: 2}
+  shopUninter: {fileID: 28112882}
+--- !u!114 &28112882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 28112876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e61c5a3f7e8e14c86857b2402c3f2e44, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 01_Event::ShopUninter
 --- !u!1 &105758508
 GameObject:
   m_ObjectHideFlags: 0
@@ -955,11 +970,11 @@ MonoBehaviour:
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_NormalColor: {r: 0, g: 0, b: 0, a: 1}
+    m_HighlightedColor: {r: 0, g: 0, b: 0, a: 1}
+    m_PressedColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 1}
+    m_SelectedColor: {r: 0, g: 0, b: 0, a: 1}
+    m_DisabledColor: {r: 0, g: 0, b: 0, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -977,7 +992,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 189627450}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 28112881}
+        m_TargetAssemblyTypeName: ShopUI, 01_UIAsmdef
+        m_MethodName: OnCraft
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &189627450
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1082,8 +1109,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294177779
+  m_fontColor: {r: 0.9528302, g: 0.9528302, b: 0.9528302, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2157,8 +2184,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.277, y: 187.37872}
-  m_SizeDelta: {x: 530.554, y: 455.2424}
+  m_AnchoredPosition: {x: 0.2759624, y: 164.36743}
+  m_SizeDelta: {x: 500, y: 500}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &431705763
 MonoBehaviour:
@@ -2475,8 +2502,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.27597, y: -227.8392}
-  m_SizeDelta: {x: 530.55, y: 363.6784}
+  m_AnchoredPosition: {x: 0.27597, y: -251.8392}
+  m_SizeDelta: {x: 530.55, y: 315.6784}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &510461306
 MonoBehaviour:
@@ -4046,6 +4073,7 @@ MonoBehaviour:
   itemDatabase: {fileID: 11400000, guid: bd300db39687b4ae6be750fed0332f7c, type: 2}
   matDatabase: {fileID: 11400000, guid: 32673f26cd84443cfa47011acb74fd69, type: 2}
   descBoard: {fileID: 1239693350}
+  board: {fileID: 0}
 --- !u!1 &730783672
 GameObject:
   m_ObjectHideFlags: 0
@@ -5039,6 +5067,7 @@ GameObject:
   - component: {fileID: 853913059}
   - component: {fileID: 853913061}
   - component: {fileID: 853913060}
+  - component: {fileID: 853913062}
   m_Layer: 5
   m_Name: PreBoard
   m_TagString: Untagged
@@ -5105,6 +5134,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 853913058}
   m_CullTransparentMesh: 1
+--- !u!114 &853913062
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 853913058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4c6a282e53f148d590d8bc32cb68757, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 01_UIAsmdef::ShopDesc
+  preImg: {fileID: 23390167}
+  nameText: {fileID: 1823114683}
+  descText: {fileID: 2140839395}
 --- !u!1 &909956847
 GameObject:
   m_ObjectHideFlags: 0
@@ -6182,6 +6226,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 01_ObjectAsmdef::Shop
   interactiveCanvas: {fileID: 505378730}
   canvas: {fileID: 1072133318}
+  shopUninter: {fileID: 28112882}
 --- !u!1 &1072133318
 GameObject:
   m_ObjectHideFlags: 0
@@ -9628,7 +9673,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.8246, y: 146.99}
+  m_AnchoredPosition: {x: 0.82664466, y: 122.99071}
   m_SizeDelta: {x: 520.6826, y: 69.697}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1823114683
@@ -10934,8 +10979,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.82532, y: -39.41806}
-  m_SizeDelta: {x: 520.68, y: 293.1146}
+  m_AnchoredPosition: {x: 0.82532, y: -33.0036}
+  m_SizeDelta: {x: 520.68, y: 249.675}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2140839395
 MonoBehaviour:
