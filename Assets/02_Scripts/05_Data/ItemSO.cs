@@ -1,18 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum ItemType
-{
-    WEAPON,
-    ARMOR,
-    GEAR
-}
-
 [CreateAssetMenu(menuName = "SO/Item", fileName = "item")]
 public class ItemSO : ScriptableObject
 {
-    public List<MaterialSo> materials;
+    public int id;
+    public Sprite img;
+    public List<MaterialSO> materials;
     public List<int> materialNeed;
     public string itemName;
+    [TextArea(3, 5)] public string itemDesc;
     public ItemType type;
 }

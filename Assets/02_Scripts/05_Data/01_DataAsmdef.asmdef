@@ -1,3 +1,16 @@
 {
-	"name": "01_DataAsmdef"
+    "name": "01_DataAsmdef",
+    "rootNamespace": "",
+    "references": [
+        "GUID:a8890a23493ba4637bde83a9d6ecf871"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }

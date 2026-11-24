@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class MatRow : MonoBehaviour
 {
+    public MaterialSO existence;
     public TMP_Text matText;
     public TMP_Text countText;
     public Image matImg;
@@ -12,13 +13,15 @@ public class MatRow : MonoBehaviour
     {
         matText.text = "";
         matImg.sprite = null;
+        existence = null;
+        countText.text = "0/0";
     }
 
-    public void Set(MaterialSo matData, int count)
+    public void Set(MaterialSO matData, int owned, int count)
     {
+        existence = matData;
         matText.text = matData.matName;
         matImg.sprite = matData.matImg;
-        int owned = 0;
         countText.SetText("{0:0}/{1:0}", (float)owned, (float)count);
     }
 }
