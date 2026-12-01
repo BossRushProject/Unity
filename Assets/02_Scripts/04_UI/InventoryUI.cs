@@ -21,7 +21,7 @@ public class InventoryUI : MonoBehaviour
     private readonly List<ItemSave> owned = new List<ItemSave>();   // 재사용 버퍼
     private List<InventoryItem>[] pools;                              // 탭별 슬롯 풀
     private bool[] dirty;
-    private int current = -1;
+    public int current = -1;
     private Action<ItemSO> itemClicked;
     private Action<MaterialSO> matClicked;
 
@@ -53,6 +53,7 @@ public class InventoryUI : MonoBehaviour
         tabs[index].scroll.gameObject.SetActive(true);
 
         if(dirty[index]) Refill(index);
+        current = index;
     }
 
     private void OnInventoryChanged(ItemType type, int id)

@@ -12,5 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7be0af5b6e1814790bfac11f7638b2ca, type: 3}
   m_Name: Material1
   m_EditorClassIdentifier: 01_DataAsmdef::MaterialSo
+  id: 0
   matName: tempMat
+  matDesc: "\uC0AC\uC2E4 \uB808\uBC14\uD14C\uC778 \uAC80 \uC544\uB2D8 \u3137\u3137"
   matImg: {fileID: -1980404793142365713, guid: 4bd8721a182c74a139a48e9d6f8e05fd, type: 3}

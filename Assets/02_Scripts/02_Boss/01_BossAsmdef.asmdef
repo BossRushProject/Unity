@@ -1,0 +1,19 @@
+{
+    "name": "01_BossAsmdef",
+    "rootNamespace": "",
+    "references": [
+        "GUID:72d1fea872bd7a449bf3818f2b0a6708",
+        "GUID:68765d262e2128e4ab49c983f3411946",
+        "GUID:cfad8361d765b4d359d6c022dac776c6",
+        "GUID:c0939193ebe724adeab055bcc7fd6fc8"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

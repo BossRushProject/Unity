@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ec2a302d04154841ba13c4332b2491f, type: 3}
+  m_Name: Surtr
+  m_EditorClassIdentifier: 01_DataAsmdef::BossSO
+  patterns:
+  - {fileID: 11400000, guid: 5008232591df64c93aa9db3eed6b41c3, type: 2}
+  - {fileID: 11400000, guid: 271bb83517d594a7e97dfded0912552b, type: 2}
+  - {fileID: 11400000, guid: 4cbed0fc6368b4a8b996995e6cd87f53, type: 2}
+  - {fileID: 11400000, guid: 50b70ebd18dbe4056a34db1ec5f9c717, type: 2}
+  - {fileID: 11400000, guid: 72fa852972a4343778447303eeb26f0a, type: 2}
+  - {fileID: 11400000, guid: f3448c8b0123e43abbbb3a96f11e92e7, type: 2}
+  bossName: "\uC218 \uB974 \uD2B8"
+  bossDesc: "\uC218\uB974\uD2B8\uC784 \uB808\uBC14\uD14C\uC778 \uC90C \u3147\u3147 "
+  sceneName: Surtr
+  bossImg: {fileID: 0}
+  drops:
+  - {fileID: 11400000, guid: 80c818d55bed042d3ad7875130b52b13, type: 2}
+  stateType: 1
+  width: {x: 0, y: 0}
+  height: {x: 0, y: 0}
+  bossClass: Surtr
