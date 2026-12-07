@@ -21,6 +21,10 @@ public class InventoryUI : MonoBehaviour
     private readonly List<ItemSave> owned = new List<ItemSave>();   // 재사용 버퍼
     private List<InventoryItem>[] pools;                              // 탭별 슬롯 풀
     private bool[] dirty;
+    private bool isSelected;
+    private bool isItem;
+    private ItemSO selectedItem;
+    private MaterialSO selectedMat; // 나중에 재료 사용 기능 추가 시 사용용으로 놔둠(중요!!!!)
     public int current = -1;
     private Action<ItemSO> itemClicked;
     private Action<MaterialSO> matClicked;
@@ -85,7 +89,7 @@ public class InventoryUI : MonoBehaviour
 
             else
                 if (itemDatabase.TryGetValue(type, owned[i].id, out ItemSO item) && owned[i].count > 0)
-                    pool[shown].BindItem(item, owned[i].count, itemClicked);
+                    pool[shown].BindItem(item, owned[i].count, owned[i].equiped, itemClicked);
 
             pool[shown].gameObject.SetActive(true);
             shown++;
@@ -101,16 +105,54 @@ public class InventoryUI : MonoBehaviour
     {
         descBoard.gameObject.SetActive(true);
         descBoard.SetAll(so.img, so.itemName, so.itemDesc);
+        selectedMat = null;
+        selectedItem = so;
+        isSelected = true;
+        isItem = true;
     }
 
     private void OnMatClick(MaterialSO so)
     {
         descBoard.gameObject.SetActive(true);
         descBoard.SetAll(so.matImg, so.matName, so.matDesc);
+        selectedItem = null;
+        selectedMat = so;
+        isSelected = true;
+        isItem = false;
     }
 
     public void OnClose()
     {
         board.SetActive(false);
+    }
+
+    public void OnEquip()
+    {
+        if(!isSelected || !isItem) return;
+
+        InventoryManager.inventory.EquipItem(selectedItem.type, selectedItem.id);
+        PlayerStatusUI.status.Equip(selectedItem.type, selectedItem.id);
+        List<InventoryItem> pool = pools[(int)selectedItem.type];
+
+        foreach(InventoryItem item in pool)
+        {
+            if(item.ItemData == selectedItem)
+                item.Equip();
+        }
+    }
+
+    public void OnUnEquip()
+    {
+        if(!isSelected || !isItem) return;
+
+        InventoryManager.inventory.UnEquipItem(selectedItem.type, selectedItem.id);
+        PlayerStatusUI.status.UnEquip(selectedItem.type);
+        List<InventoryItem> pool = pools[(int)selectedItem.type];
+
+        foreach(InventoryItem item in pool)
+        {
+            if(item.ItemData == selectedItem)
+                item.UnEquip();
+        }
     }
 }

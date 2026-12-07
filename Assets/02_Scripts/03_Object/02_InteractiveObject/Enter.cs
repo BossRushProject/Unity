@@ -6,12 +6,14 @@ public class Enter : InteractiveObject
     public override void Interact()
     {
         base.Interact();
-        enterCanvas.SetActive(true);
+        if(enterCanvas != null)
+            enterCanvas.SetActive(true);
     }
 
     public override void UnInteract()
     {
         base.UnInteract();
-        enterCanvas.SetActive(false);
+        if(enterCanvas != null)
+            enterCanvas.SetActive(false);
     }
 }

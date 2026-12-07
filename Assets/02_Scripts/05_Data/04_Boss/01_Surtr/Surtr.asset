@@ -18,6 +18,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4cbed0fc6368b4a8b996995e6cd87f53, type: 2}
   - {fileID: 11400000, guid: 50b70ebd18dbe4056a34db1ec5f9c717, type: 2}
   - {fileID: 11400000, guid: 72fa852972a4343778447303eeb26f0a, type: 2}
+  - {fileID: 11400000, guid: 00592a56c9c2e42ecac4f29205938700, type: 2}
   - {fileID: 11400000, guid: f3448c8b0123e43abbbb3a96f11e92e7, type: 2}
   bossName: "\uC218 \uB974 \uD2B8"
   bossDesc: "\uC218\uB974\uD2B8\uC784 \uB808\uBC14\uD14C\uC778 \uC90C \u3147\u3147 "

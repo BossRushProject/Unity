@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +5,6 @@ public class PlayerInteract : MonoBehaviour
 {
     [SerializeField] private LayerMask interactiveLayer;
     private const int maxCandidate = 8;
-    public event Action interact;
     private InteractiveObject current;
     private InteractiveObject[] candidates = new InteractiveObject[maxCandidate];
     private int count;

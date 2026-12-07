@@ -2,9 +2,12 @@ using UnityEngine;
 
 public class TestMat : InteractiveObject
 {
+    [SerializeField] private InventoryInteractEvent inventoryEvent;
+    [SerializeField] private MaterialSO mat;
+
     public override void Interact()
     {
-        InventoryManager.inventory.AddItem(ItemType.MATERIAL, 0, 1);
+        inventoryEvent.MaterialAdded(mat, 1);
         gameObject.SetActive(false);
     }
 

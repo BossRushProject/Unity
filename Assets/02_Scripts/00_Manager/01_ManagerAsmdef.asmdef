@@ -2,7 +2,9 @@
     "name": "01_ManagerAsmdef",
     "rootNamespace": "",
     "references": [
-        "GUID:c0939193ebe724adeab055bcc7fd6fc8"
+        "GUID:c0939193ebe724adeab055bcc7fd6fc8",
+        "GUID:cfad8361d765b4d359d6c022dac776c6",
+        "GUID:a8890a23493ba4637bde83a9d6ecf871"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

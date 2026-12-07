@@ -1,16 +1,7 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class BossClassDropdownAttribute : PropertyAttribute { }
-
-public enum BossPosition
-{
-    UP,
-    DOWN,
-    LEFT,
-    RIGHT,
-}
 [CreateAssetMenu(fileName = "Boss", menuName = "SO/Boss/Boss")]
 public class BossSO : ScriptableObject
 {
@@ -35,10 +26,6 @@ public class BossSO : ScriptableObject
             return total;
         }
     }
-    public Vector2 up => new Vector2((width.x + width.y) / 2, height.y * 0.2f);
-    public Vector2 down => new Vector2((width.x + width.y) / 2, height.x * 0.3f);
-    public Vector2 left => new Vector2(width.x * 0.3f, 0f);
-    public Vector2 right => new Vector2(width.y * 0.3f, 0f); 
 
     [BossClassDropdown]
     public string bossClass;

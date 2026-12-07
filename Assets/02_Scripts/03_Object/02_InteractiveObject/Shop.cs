@@ -7,12 +7,15 @@ public class Shop : InteractiveObject
 
     public override void Interact()
     {
-        canvas.SetActive(true);
+        if(canvas != null)
+            canvas.SetActive(true);
     }
 
     public override void UnInteract()
     {
-        shopUninter.UnInteract();
-        canvas.SetActive(false);
+        if(shopUninter != null)
+            shopUninter.UnInteract();
+        if(canvas != null)
+            canvas.SetActive(false);
     }
 }

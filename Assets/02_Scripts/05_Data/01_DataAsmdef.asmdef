@@ -2,7 +2,8 @@
     "name": "01_DataAsmdef",
     "rootNamespace": "",
     "references": [
-        "GUID:a8890a23493ba4637bde83a9d6ecf871"
+        "GUID:a8890a23493ba4637bde83a9d6ecf871",
+        "GUID:c0939193ebe724adeab055bcc7fd6fc8"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a94b9437183b14e38ad6e7484bfbc32d, type: 3}
   m_Name: Surtr_Idle
   m_EditorClassIdentifier: 01_DataAsmdef::BossPatternSO
-  animName: 
+  animName: Idle
   weight: 0

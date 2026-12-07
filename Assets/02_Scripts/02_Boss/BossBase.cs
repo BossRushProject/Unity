@@ -1,4 +1,5 @@
 using System;
+using Spine;
 using Spine.Unity;
 
 public class BossBase
@@ -11,17 +12,34 @@ public class BossBase
     public int currentIndex;
     public float interval = 3.5f;
     public Timer timer = new Timer();
+
+    protected UnityEngine.Transform player;
+    protected IDamageable targetPlayer;
     
     private Random rng = new Random();
+    private AnimationState.TrackEntryDelegate onInterval;
+    private AnimationState.TrackEntryEventDelegate onEvent;
 
     public virtual void OnHurt(int damage)
     {
         
     }
 
+    public void OnStart(BossController controller, SkeletonAnimation animator, UnityEngine.Transform player)
+    {
+        this.animator = animator;
+        this.controller = controller;
+        this.player = player;
+        if(player.TryGetComponent(out IDamageable target))
+            targetPlayer = target;
+        OnStart();
+    }
+
     public virtual void OnStart()
     {
         ChangePattern(0);
+        onInterval += OnInterval;
+        onEvent += OnEvent;
     }
 
     public virtual void OnUpdate()
@@ -29,19 +47,30 @@ public class BossBase
         timer.RunTimer();
     }
 
+    public virtual void OnDestroy()
+    {
+        onInterval -= OnInterval;
+        onEvent -= OnEvent;
+    }
+
     public virtual void OnDie()
     {
         
     }
 
-    public void ChangePattern(int index)
+    public virtual void ChangePattern(int index)
     {
+        animator.AnimationState.ClearTrack(0);
         if(index == 0)
         {
             ChangeIdle();
             return;
         }
+        if(isAnimation)
+            return;
         
+        timer.FreezeTimer();
+
         currentPattern = bossData.patterns[index];
         currentIndex = index;
 
@@ -51,17 +80,8 @@ public class BossBase
         isAnimation = true;
         OnChanged(currentPattern.animName);
 
-        entry.Complete += (trackEntry) => 
-        {
-            timer.StartTimer(interval); 
-            isAnimation = false;
-        };
-
-        entry.Interrupt += (trackEntry) => 
-        {
-            timer.StartTimer(interval);
-            isAnimation = false;
-        };
+        entry.Complete += onInterval;
+        entry.Event += onEvent;
     }
 
     public void ChangeIdle()
@@ -90,5 +110,17 @@ public class BossBase
     protected virtual void OnChanged(string animName)
     {
         
+    }
+
+    private void OnInterval(TrackEntry entry)
+    {
+        timer.StartTimer(interval);
+        isAnimation = false;
+        entry.Complete -= onInterval;
+    }
+
+    protected virtual void OnEvent(TrackEntry entry, Event e)
+    {
+        entry.Event -= onEvent;
     }
 }
